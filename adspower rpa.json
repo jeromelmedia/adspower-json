@@ -1,0 +1,2178 @@
+[
+  {
+    "type": "newPage",
+    "config": {}
+  },
+  {
+    "type": "gotoUrl",
+    "config": {
+      "url": "https://www.youtube.com/",
+      "timeout": 30000,
+      "remark": "Go to YouTube"
+    }
+  },
+  {
+    "type": "javaScript",
+    "config": {
+      "params": [],
+      "content": "( function(){\n  // Randomly choose between a minimum and maximum number of videos\n  const minVideos = 3;  // Adjust as needed\n  const maxVideos = 10; // Adjust as needed\n  \n  const videosToWatch = Math.floor(Math.random() * (maxVideos - minVideos + 1)) + minVideos;\n  \n  console.log(`Will watch ${videosToWatch} videos this session`);\n  \n  return videosToWatch;\n})();",
+      "variable": "total_videos",
+      "remark": ""
+    }
+  },
+  {
+    "type": "javaScript",
+    "config": {
+      "params": [],
+      "content": "(async function(){\n  return true; // This marks that we haven't watched any videos yet\n})();",
+      "variable": "is_first_video",
+      "remark": ""
+    }
+  },
+  {
+    "type": "forTimes",
+    "config": {
+      "times": 2,
+      "variableIndex": "for_times_index",
+      "remark": "loops how many videos to watch",
+      "hiddenChildren": false,
+      "children": [
+        {
+          "type": "javaScript",
+          "config": {
+            "params": [
+              "is_first_video"
+            ],
+            "content": "(async function(){\n  let options;\n  \n  if (is_first_video === true) {\n    options = ['homepage', 'search']; // No 'related' for first video\n  } else {\n    options = ['homepage', 'search', 'related']; // All options after first video\n  }\n  \n  const choice = options[Math.floor(Math.random() * options.length)];\n  \n  console.log(`Randomly selected: ${choice}`);\n  \n  return choice;\n})();",
+            "variable": "next_action",
+            "remark": ""
+          }
+        },
+        {
+          "type": "javaScript",
+          "config": {
+            "params": [
+              "for_times_index"
+            ],
+            "content": "(async function(){\n  // Direct access without checking\n  const loopIndex = for_times_index;\n  \n  let options;\n  \n  if (loopIndex === 0) {\n    options = ['homepage', 'search']; // No 'related' for first video\n  } else {\n    options = ['homepage', 'search', 'related']; // All options after first video\n  }\n  \n  const choice = options[Math.floor(Math.random() * options.length)];\n  \n  console.log(`Video ${loopIndex}: Randomly selected ${choice}`);\n  \n  return choice;\n})();",
+            "variable": "next_action",
+            "remark": "chooses next action randomly (homepage, related, or search). Only homepage or search can be 1st one."
+          }
+        },
+        {
+          "type": "ifElse",
+          "config": {
+            "condition": [
+              "next_action"
+            ],
+            "relation": "contain",
+            "result": "homepage",
+            "hiddenChildren": true,
+            "children": [
+              {
+                "type": "click",
+                "config": {
+                  "selectorRadio": "XPath",
+                  "selector": "//ytd-topbar-logo-renderer[@id='logo']//div[@class='style-scope ytd-topbar-logo-renderer']//div",
+                  "selectorType": "selector",
+                  "element": "",
+                  "serialType": "fixedValue",
+                  "serial": 1,
+                  "serialMin": 1,
+                  "serialMax": 50,
+                  "button": "left",
+                  "type": "click",
+                  "remark": "clicks top left homepage button"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 1000,
+                  "timeoutMax": 10000,
+                  "remark": "waits 1-10 seconds"
+                }
+              },
+              {
+                "type": "scrollPage",
+                "config": {
+                  "rangeType": "window",
+                  "selectorRadio": "CSS",
+                  "selector": "",
+                  "serial": 1,
+                  "distance": 666,
+                  "type": "smooth",
+                  "scrollType": "position",
+                  "position": "middle",
+                  "remark": "scrolls to middle of page",
+                  "randomWheelDistance": [
+                    100,
+                    150
+                  ],
+                  "randomWheelSleepTime": [
+                    200,
+                    300
+                  ]
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 2000,
+                  "timeoutMax": 8000,
+                  "remark": "waits 2-8 seconds"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "selectorRadio": "XPath",
+                  "selector": "//div[@id='inline-preview-player']//video[@class='video-stream html5-main-video']",
+                  "selectorType": "selector",
+                  "element": "",
+                  "serialType": "fixedValue",
+                  "serial": 1,
+                  "serialMin": 1,
+                  "serialMax": 50,
+                  "button": "left",
+                  "type": "click",
+                  "remark": "clicks video"
+                }
+              },
+              {
+                "type": "waitForSelector",
+                "config": {
+                  "selectorRadio": "XPath",
+                  "selector": "//button[@id='skip-button:i']",
+                  "serial": 1,
+                  "isShow": "1",
+                  "timeout": 30000,
+                  "variable": "",
+                  "remark": "waits till/if skip ads button appears"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "selectorRadio": "XPath",
+                  "selector": "//button[@id='skip-button:i']",
+                  "selectorType": "selector",
+                  "element": "",
+                  "serialType": "fixedValue",
+                  "serial": 1,
+                  "serialMin": 1,
+                  "serialMax": 50,
+                  "button": "left",
+                  "type": "click",
+                  "remark": "clicks skip ad button"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "(function(){\n  const actions = ['like', 'comment', 'subscribe'];\n  \n  // Shuffle array randomly\n  for (let i = actions.length - 1; i > 0; i--) {\n    const j = Math.floor(Math.random() * (i + 1));\n    [actions[i], actions[j]] = [actions[j], actions[i]];\n  }\n  \n  console.log('Action order:', actions);\n  \n  return JSON.stringify({\n    first: actions[0],\n    second: actions[1],\n    third: actions[2]\n  });\n})();",
+                  "variable": "action_order",
+                  "remark": "decides order of engagement actions"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Get first action\n(function(){\n  const order = JSON.parse(action_order);\n  return order.first;\n})();",
+                  "variable": "first_action",
+                  "remark": "decides first action"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Get second action\n(function(){\n  const order = JSON.parse(action_order);\n  return order.second;\n})();",
+                  "variable": "second_action",
+                  "remark": "decides second action"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Get third action\n(function(){\n  const order = JSON.parse(action_order);\n  return order.third;\n})();",
+                  "variable": "third_action",
+                  "remark": "decides third action"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "( function(){\n  // Determine engagement actions (40% like, 15% comment, 15% subscribe)\n  const shouldLike = Math.random() < 0.40;\n  const shouldComment = Math.random() < 0.15;\n  const shouldSubscribe = Math.random() < 0.15;\n  \n  // Random comment from array\nconst comments = [\n  \"정말 유익한 영상 감사합니다. 오늘 많은 걸 배웠어요.\",\n  \"이런 내용은 처음 알았네요. 앞으로 더 신경 써야겠어요.\",\n  \"와, 이제야 이해가 됩니다. 감사합니다 선생님.\",\n  \"부모님께 꼭 보여드려야겠어요. 바로 공유합니다.\",\n  \"60대인데 이제서야 알았네요. 미리 알았으면 좋았을 텐데요.\",\n  \"항상 새로운 걸 배우게 됩니다. 좋은 정보 감사합니다.\",\n  \"건강이 정말 제일 중요하네요. 다시 한 번 느꼈습니다.\",\n  \"그동안 잘못 알고 있었어요. 오늘부터 바로 바꿀게요.\",\n  \"설명을 너무 쉽게 해주셔서 이해가 잘 돼요.\",\n  \"선생님 말씀은 항상 믿음이 갑니다.\",\n  \"이 영상 보고 정말 깜짝 놀랐어요. 감사합니다.\",\n  \"남편이랑 같이 봤는데 정말 도움이 됐어요.\",\n  \"요즘 이런 증상이 있었는데 이유를 알겠네요.\",\n  \"정말 솔직하고 정확한 정보 감사합니다.\",\n  \"몇 달째 챙겨보고 있어요. 늘 감사드립니다.\",\n  \"이게 위험한 줄 몰랐어요. 알려주셔서 감사합니다.\",\n  \"오늘부터 식습관 바로잡을게요. 좋은 영상 감사합니다.\",\n  \"목소리가 차분해서 듣기 너무 좋아요.\",\n  \"의사 선생님보다 설명을 더 잘하세요.\",\n  \"이런 영상 덕분에 건강하게 살 수 있을 것 같아요.\",\n  \"항상 지혜로운 말씀 감사합니다. 계속 만들어주세요.\",\n  \"가족들과 함께 봤어요. 모두 도움이 많이 됐습니다.\",\n  \"조회수보다 사람들을 위해서 영상을 만드시는 게 느껴져요.\",\n  \"매일 먹던 건데 이제 그만 먹어야겠네요.\",\n  \"선생님의 진심이 느껴집니다. 감사합니다.\",\n  \"생활습관이 얼마나 중요한지 깨달았어요.\",\n  \"엄마가 이 증상이 있어서 꼭 보여드려야겠어요.\",\n  \"이 영상을 보고 건강에 대한 생각이 바뀌었어요.\",\n  \"약국에서는 절대 안 알려주는 내용이네요. 감사합니다.\",\n  \"요즘 불면증이 있었는데 정말 필요한 영상이었어요.\",\n  \"이해하기 쉽게 설명해주셔서 너무 좋아요.\",\n  \"매일 이 채널 보는 게 일상이 됐어요.\",\n  \"이렇게 정직한 의료 정보는 드물어요. 감사합니다.\",\n  \"항상 따뜻한 말투가 좋아요. 진심이 느껴져요.\",\n  \"이 영상 하나로 병원보다 더 많은 걸 배웠어요.\",\n  \"시니어들도 이해하기 쉽게 설명해주셔서 감사해요.\",\n  \"이 채널을 알게 돼서 정말 다행이에요.\",\n  \"정말 눈이 번쩍 뜨이는 정보네요. 앞으로 조심하겠습니다.\",\n  \"이 음식 바로 끊었어요. 감사합니다 선생님.\",\n  \"선생님 조언 덕분에 혈압이 많이 좋아졌어요.\",\n  \"항상 믿을 수 있는 정보 감사합니다.\",\n  \"오늘부터 꼭 실천해볼게요.\",\n  \"자연스럽게 건강을 지키는 방법 알려주셔서 감사해요.\",\n  \"작은 습관 하나가 이렇게 중요할 줄 몰랐어요.\",\n  \"어려운 내용을 쉽게 풀어주셔서 너무 좋아요.\",\n  \"친구들에게도 이 채널 추천했어요.\",\n  \"항상 시청자 건강을 먼저 생각해주셔서 감사합니다.\",\n  \"이 영상 보고 건강하게 살아야겠다는 마음이 생겼어요.\",\n  \"새로운 영상 기다리는 게 요즘 낙이에요.\",\n  \"정말 의미 있는 일 하고 계십니다. 항상 응원합니다.\"\n];\n  \n  const randomComment = comments[Math.floor(Math.random() * comments.length)];\n  \n  console.log(`Like: ${shouldLike}, Comment: ${shouldComment}, Subscribe: ${shouldSubscribe}`);\n  \n  return JSON.stringify({\n    should_like: shouldLike,\n    should_comment: shouldComment,\n    should_subscribe: shouldSubscribe,\n    comment_text: randomComment\n  });\n})();",
+                  "variable": "engagement_actions",
+                  "remark": "chooses engagement actions"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Parse should_like\n( function(){\n  const data = JSON.parse(engagement_actions);\n  return data.should_like;\n})();",
+                  "variable": "should_like",
+                  "remark": "should it like the vid or not"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Parse should_comment\n( function(){\n  const data = JSON.parse(engagement_actions);\n  return data.should_comment;\n})();",
+                  "variable": "should_comment",
+                  "remark": "should it comment or not"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Parse comment_text\n( function(){\n  const data = JSON.parse(engagement_actions);\n  return data.comment_text;\n})();",
+                  "variable": "comment_text",
+                  "remark": "what comment text to comment (if doesnt comment, this is skipped)"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Parse should_subscribe\n( function(){\n  const data = JSON.parse(engagement_actions);\n  return data.should_subscribe;\n})();",
+                  "variable": "should_subscribe",
+                  "remark": "should it sub or not"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 60000,
+                  "timeoutMax": 150000,
+                  "remark": "waits 1-2.5 minutes, random."
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "first_action"
+                  ],
+                  "relation": "equal",
+                  "result": "like",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_like"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//ytd-menu-renderer[@class='style-scope ytd-watch-metadata']//like-button-view-model[@class='ytLikeButtonViewModelHost']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "clicks like button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if first action is a like "
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "first_action"
+                  ],
+                  "relation": "equal",
+                  "result": "comment",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_comment"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "timeoutType": "fixedValue",
+                              "timeout": 30000,
+                              "timeoutMin": 1000,
+                              "timeoutMax": 300000,
+                              "remark": ""
+                            }
+                          },
+                          {
+                            "type": "inputContent",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//div[@id='contenteditable-root']",
+                              "serialType": "fixedValue",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "intervals": 300,
+                              "content": "",
+                              "isRandom": "0",
+                              "isClear": "0",
+                              "randomContent": "${comment_text}",
+                              "randomInputNum": {
+                                "min": 0.1,
+                                "max": 10
+                              },
+                              "remark": "leaves the comment that was randomly selected"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if first action is a comment"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "first_action"
+                  ],
+                  "relation": "equal",
+                  "result": "subscribe",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_subscribe"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//button[@aria-label='Subscribe to NFL.']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "click sub button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if first action is a subscribe "
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 60000,
+                  "timeoutMax": 120000,
+                  "remark": "waits 1-2 mins"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "second_action"
+                  ],
+                  "relation": "equal",
+                  "result": "like",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_like"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//ytd-menu-renderer[@class='style-scope ytd-watch-metadata']//like-button-view-model[@class='ytLikeButtonViewModelHost']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "clicks like button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if second action is a like ",
+                  "_copyItemIndex": "0_3_2_20",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "second_action"
+                  ],
+                  "relation": "equal",
+                  "result": "comment",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_comment"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "timeoutType": "fixedValue",
+                              "timeout": 30000,
+                              "timeoutMin": 1000,
+                              "timeoutMax": 300000,
+                              "remark": ""
+                            }
+                          },
+                          {
+                            "type": "inputContent",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//div[@id='contenteditable-root']",
+                              "serialType": "fixedValue",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "intervals": 300,
+                              "content": "",
+                              "isRandom": "0",
+                              "isClear": "0",
+                              "randomContent": "${comment_text}",
+                              "randomInputNum": {
+                                "min": 0.1,
+                                "max": 10
+                              },
+                              "remark": "leaves the comment that was randomly selected"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if second action is a comment",
+                  "_copyItemIndex": "0_3_2_21",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "second_action"
+                  ],
+                  "relation": "equal",
+                  "result": "subscribe",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_subscribe"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//button[@aria-label='Subscribe to NFL.']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "click sub button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if second action is a subscribe ",
+                  "_copyItemIndex": "0_3_2_22",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 60000,
+                  "timeoutMax": 180000,
+                  "remark": "waits 1-3 mins",
+                  "_copyItemIndex": "0_3_2_23",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "third_action"
+                  ],
+                  "relation": "equal",
+                  "result": "like",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_like"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//ytd-menu-renderer[@class='style-scope ytd-watch-metadata']//like-button-view-model[@class='ytLikeButtonViewModelHost']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "clicks like button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if third action is a like ",
+                  "_copyItemIndex": "0_3_2_24",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "third_action"
+                  ],
+                  "relation": "equal",
+                  "result": "comment",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_comment"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "timeoutType": "fixedValue",
+                              "timeout": 30000,
+                              "timeoutMin": 1000,
+                              "timeoutMax": 300000,
+                              "remark": ""
+                            }
+                          },
+                          {
+                            "type": "inputContent",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//div[@id='contenteditable-root']",
+                              "serialType": "fixedValue",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "intervals": 300,
+                              "content": "",
+                              "isRandom": "0",
+                              "isClear": "0",
+                              "randomContent": "${comment_text}",
+                              "randomInputNum": {
+                                "min": 0.1,
+                                "max": 10
+                              },
+                              "remark": "leaves the comment that was randomly selected"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if third action is a comment",
+                  "_copyItemIndex": "0_3_2_25",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "third_action"
+                  ],
+                  "relation": "equal",
+                  "result": "subscribe",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_subscribe"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//button[@aria-label='Subscribe to NFL.']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "click sub button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if third action is a subscribe ",
+                  "_copyItemIndex": "0_3_2_26",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 60000,
+                  "timeoutMax": 180000,
+                  "remark": "waits 1-3 minutes before going to next video"
+                }
+              }
+            ],
+            "remark": "if next action is homepage"
+          }
+        },
+        {
+          "type": "ifElse",
+          "config": {
+            "condition": [
+              "next_action"
+            ],
+            "relation": "contain",
+            "result": "search",
+            "hiddenChildren": true,
+            "children": [
+              {
+                "type": "waitForSelector",
+                "config": {
+                  "selectorRadio": "CSS",
+                  "selector": "input[name=\"search_query\"]",
+                  "serial": 1,
+                  "isShow": "1",
+                  "timeout": 30000,
+                  "variable": "",
+                  "remark": "Wait for search box"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "console.log('=== Starting YouTube automation ==='); const keywords = ['내과 전문의 건강보조식품 금지', '절대 먹지 말아야 할 건강식품', '건강보조식품 부작용', '약사가 말 안 해주는 건강식품 진실', '노후 건강 지키는 법', '의사가 경고하는 영양제', '잘못된 건강보조식품 섭취', '삶의 지혜 건강 오디오북', '30년차 의사 건강 조언', '건강보조식품 위험성', '뇌졸중 위험 높은 음식', '심장 전문의 경고 채소', '심근경색 예방 음식', '혈관 막히는 음식', '혈관 건강 지키는 법', '뇌졸중 원인과 예방법', '응급처치 방법 심근경색', '하루 만에 혈관이 막히는 음식', '노후 건강 관리 비법', '심장질환 주의 음식', '가려움으로 인한 질병', '위험한 가려운 부위 3곳', '가려움 증상으로 보는 건강 상태', '노후에 위험한 피부 가려움', '간질환 초기 증상 가려움', '혈액순환 장애 증상', '가려움과 수명 관계', '삶의 지혜 건강 정보', '건강 오디오북 추천', '시니어 건강 관리 팁', '노후 건강 관리법', '중장년층 건강정보', '의사가 알려주는 건강 비밀', '시니어 라이프 건강 팁', '건강 채널 추천', '건강식품 주의사항', '뇌졸중 예방 오디오북', '질병 예방 생활습관', '고혈압 낮추는 음식', '당뇨병 예방 식단', '콜레스테롤 낮추는 방법', '혈당 조절 음식', '치매 예방 운동', '노인 근력 운동', '시니어 스트레칭', '관절 건강 운동', '골다공증 예방법', '노년 균형 운동', '낙상 예방 운동', '시니어 요가']; const randomKeyword = keywords[Math.floor(Math.random() * keywords.length)]; console.log('Search keyword: ' + randomKeyword); return randomKeyword;",
+                  "variable": "search_keyword",
+                  "remark": "Pick random keyword"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [
+                    "search_keyword"
+                  ],
+                  "content": "console.log('Entering keyword...'); const input = document.querySelector('input[name=\"search_query\"]'); if (input) { input.value = search_keyword; input.dispatchEvent(new Event('input', { bubbles: true })); console.log('Keyword entered: ' + search_keyword); } const start = Date.now(); while (Date.now() - start < 2000) {} return 'done';",
+                  "variable": "entered",
+                  "remark": "Type search keyword"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "selectorRadio": "CSS",
+                  "selector": "button[aria-label=\"Search\"]",
+                  "selectorType": "selector",
+                  "element": "",
+                  "serialType": "fixedValue",
+                  "serial": 1,
+                  "serialMin": 1,
+                  "serialMax": 50,
+                  "button": "left",
+                  "type": "click",
+                  "remark": "Click search button"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 5000,
+                  "timeoutMax": 12000,
+                  "remark": "wait 5-12 seconds random"
+                }
+              },
+              {
+                "type": "scrollPage",
+                "config": {
+                  "rangeType": "window",
+                  "selectorRadio": "CSS",
+                  "selector": "",
+                  "serial": 1,
+                  "distance": 666,
+                  "type": "smooth",
+                  "scrollType": "position",
+                  "position": "middle",
+                  "remark": "",
+                  "randomWheelDistance": [
+                    100,
+                    560
+                  ],
+                  "randomWheelSleepTime": [
+                    200,
+                    300
+                  ]
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 3000,
+                  "timeoutMax": 10000,
+                  "remark": ""
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "selectorRadio": "XPath",
+                  "selector": "//ytd-video-renderer[1]//div[1]//ytd-thumbnail[1]//a[1]//yt-image[1]//img[1]",
+                  "selectorType": "selector",
+                  "element": "",
+                  "serialType": "fixedValue",
+                  "serial": 1,
+                  "serialMin": 1,
+                  "serialMax": 50,
+                  "button": "left",
+                  "type": "click",
+                  "remark": "clicks a video"
+                }
+              },
+              {
+                "type": "waitForSelector",
+                "config": {
+                  "selectorRadio": "CSS",
+                  "selector": ".ytp-progress-bar-padding",
+                  "serial": 1,
+                  "isShow": "1",
+                  "timeout": 30000,
+                  "variable": "",
+                  "remark": "wait for video progress bar to load (till video loads)"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "selectorRadio": "XPath",
+                  "selector": "/html[1]/body[1]/ytd-app[1]/div[1]/ytd-page-manager[1]/ytd-watch-flexy[1]/div[5]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/ytd-player[1]/div[1]/div[1]/div[18]/div[1]/div[3]/div[1]/button[1]",
+                  "selectorType": "selector",
+                  "element": "",
+                  "serialType": "fixedValue",
+                  "serial": 1,
+                  "serialMin": 1,
+                  "serialMax": 50,
+                  "button": "left",
+                  "type": "click",
+                  "remark": ""
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "(function(){\n  const actions = ['like', 'comment', 'subscribe'];\n  \n  // Shuffle array randomly\n  for (let i = actions.length - 1; i > 0; i--) {\n    const j = Math.floor(Math.random() * (i + 1));\n    [actions[i], actions[j]] = [actions[j], actions[i]];\n  }\n  \n  console.log('Action order:', actions);\n  \n  return JSON.stringify({\n    first: actions[0],\n    second: actions[1],\n    third: actions[2]\n  });\n})();",
+                  "variable": "action_order",
+                  "remark": "decides order of engagement actions"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Get first action\n(function(){\n  const order = JSON.parse(action_order);\n  return order.first;\n})();",
+                  "variable": "first_action",
+                  "remark": "decides first action"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Get second action\n(function(){\n  const order = JSON.parse(action_order);\n  return order.second;\n})();",
+                  "variable": "second_action",
+                  "remark": "decides second action"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Get third action\n(function(){\n  const order = JSON.parse(action_order);\n  return order.third;\n})();",
+                  "variable": "third_action",
+                  "remark": "decides third action"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "( function(){\n  // Determine engagement actions (40% like, 15% comment, 15% subscribe)\n  const shouldLike = Math.random() < 0.40;\n  const shouldComment = Math.random() < 0.15;\n  const shouldSubscribe = Math.random() < 0.15;\n  \n  // Random comment from array\nconst comments = [\n  \"정말 유익한 영상 감사합니다. 오늘 많은 걸 배웠어요.\",\n  \"이런 내용은 처음 알았네요. 앞으로 더 신경 써야겠어요.\",\n  \"와, 이제야 이해가 됩니다. 감사합니다 선생님.\",\n  \"부모님께 꼭 보여드려야겠어요. 바로 공유합니다.\",\n  \"60대인데 이제서야 알았네요. 미리 알았으면 좋았을 텐데요.\",\n  \"항상 새로운 걸 배우게 됩니다. 좋은 정보 감사합니다.\",\n  \"건강이 정말 제일 중요하네요. 다시 한 번 느꼈습니다.\",\n  \"그동안 잘못 알고 있었어요. 오늘부터 바로 바꿀게요.\",\n  \"설명을 너무 쉽게 해주셔서 이해가 잘 돼요.\",\n  \"선생님 말씀은 항상 믿음이 갑니다.\",\n  \"이 영상 보고 정말 깜짝 놀랐어요. 감사합니다.\",\n  \"남편이랑 같이 봤는데 정말 도움이 됐어요.\",\n  \"요즘 이런 증상이 있었는데 이유를 알겠네요.\",\n  \"정말 솔직하고 정확한 정보 감사합니다.\",\n  \"몇 달째 챙겨보고 있어요. 늘 감사드립니다.\",\n  \"이게 위험한 줄 몰랐어요. 알려주셔서 감사합니다.\",\n  \"오늘부터 식습관 바로잡을게요. 좋은 영상 감사합니다.\",\n  \"목소리가 차분해서 듣기 너무 좋아요.\",\n  \"의사 선생님보다 설명을 더 잘하세요.\",\n  \"이런 영상 덕분에 건강하게 살 수 있을 것 같아요.\",\n  \"항상 지혜로운 말씀 감사합니다. 계속 만들어주세요.\",\n  \"가족들과 함께 봤어요. 모두 도움이 많이 됐습니다.\",\n  \"조회수보다 사람들을 위해서 영상을 만드시는 게 느껴져요.\",\n  \"매일 먹던 건데 이제 그만 먹어야겠네요.\",\n  \"선생님의 진심이 느껴집니다. 감사합니다.\",\n  \"생활습관이 얼마나 중요한지 깨달았어요.\",\n  \"엄마가 이 증상이 있어서 꼭 보여드려야겠어요.\",\n  \"이 영상을 보고 건강에 대한 생각이 바뀌었어요.\",\n  \"약국에서는 절대 안 알려주는 내용이네요. 감사합니다.\",\n  \"요즘 불면증이 있었는데 정말 필요한 영상이었어요.\",\n  \"이해하기 쉽게 설명해주셔서 너무 좋아요.\",\n  \"매일 이 채널 보는 게 일상이 됐어요.\",\n  \"이렇게 정직한 의료 정보는 드물어요. 감사합니다.\",\n  \"항상 따뜻한 말투가 좋아요. 진심이 느껴져요.\",\n  \"이 영상 하나로 병원보다 더 많은 걸 배웠어요.\",\n  \"시니어들도 이해하기 쉽게 설명해주셔서 감사해요.\",\n  \"이 채널을 알게 돼서 정말 다행이에요.\",\n  \"정말 눈이 번쩍 뜨이는 정보네요. 앞으로 조심하겠습니다.\",\n  \"이 음식 바로 끊었어요. 감사합니다 선생님.\",\n  \"선생님 조언 덕분에 혈압이 많이 좋아졌어요.\",\n  \"항상 믿을 수 있는 정보 감사합니다.\",\n  \"오늘부터 꼭 실천해볼게요.\",\n  \"자연스럽게 건강을 지키는 방법 알려주셔서 감사해요.\",\n  \"작은 습관 하나가 이렇게 중요할 줄 몰랐어요.\",\n  \"어려운 내용을 쉽게 풀어주셔서 너무 좋아요.\",\n  \"친구들에게도 이 채널 추천했어요.\",\n  \"항상 시청자 건강을 먼저 생각해주셔서 감사합니다.\",\n  \"이 영상 보고 건강하게 살아야겠다는 마음이 생겼어요.\",\n  \"새로운 영상 기다리는 게 요즘 낙이에요.\",\n  \"정말 의미 있는 일 하고 계십니다. 항상 응원합니다.\"\n];\n  \n  const randomComment = comments[Math.floor(Math.random() * comments.length)];\n  \n  console.log(`Like: ${shouldLike}, Comment: ${shouldComment}, Subscribe: ${shouldSubscribe}`);\n  \n  return JSON.stringify({\n    should_like: shouldLike,\n    should_comment: shouldComment,\n    should_subscribe: shouldSubscribe,\n    comment_text: randomComment\n  });\n})();",
+                  "variable": "engagement_actions",
+                  "remark": "chooses engagement actions"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Parse should_like\n( function(){\n  const data = JSON.parse(engagement_actions);\n  return data.should_like;\n})();",
+                  "variable": "should_like",
+                  "remark": "should it like the vid or not"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Parse should_comment\n( function(){\n  const data = JSON.parse(engagement_actions);\n  return data.should_comment;\n})();",
+                  "variable": "should_comment",
+                  "remark": "should it comment or not"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Parse comment_text\n( function(){\n  const data = JSON.parse(engagement_actions);\n  return data.comment_text;\n})();",
+                  "variable": "comment_text",
+                  "remark": "what comment text to comment (if doesnt comment, this is skipped)"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Parse should_subscribe\n( function(){\n  const data = JSON.parse(engagement_actions);\n  return data.should_subscribe;\n})();",
+                  "variable": "should_subscribe",
+                  "remark": "should it sub or not"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 60000,
+                  "timeoutMax": 150000,
+                  "remark": "waits 1-2.5 minutes, random."
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "first_action"
+                  ],
+                  "relation": "equal",
+                  "result": "like",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_like"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//ytd-menu-renderer[@class='style-scope ytd-watch-metadata']//like-button-view-model[@class='ytLikeButtonViewModelHost']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "clicks like button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if first action is a like "
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "first_action"
+                  ],
+                  "relation": "equal",
+                  "result": "comment",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_comment"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "timeoutType": "fixedValue",
+                              "timeout": 30000,
+                              "timeoutMin": 1000,
+                              "timeoutMax": 300000,
+                              "remark": ""
+                            }
+                          },
+                          {
+                            "type": "inputContent",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//div[@id='contenteditable-root']",
+                              "serialType": "fixedValue",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "intervals": 300,
+                              "content": "",
+                              "isRandom": "0",
+                              "isClear": "0",
+                              "randomContent": "${comment_text}",
+                              "randomInputNum": {
+                                "min": 0.1,
+                                "max": 10
+                              },
+                              "remark": "leaves the comment that was randomly selected"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if first action is a comment"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "first_action"
+                  ],
+                  "relation": "equal",
+                  "result": "subscribe",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_subscribe"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//button[@aria-label='Subscribe to NFL.']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "click sub button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if first action is a subscribe "
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 60000,
+                  "timeoutMax": 120000,
+                  "remark": "waits 1-2 mins"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "second_action"
+                  ],
+                  "relation": "equal",
+                  "result": "like",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_like"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//ytd-menu-renderer[@class='style-scope ytd-watch-metadata']//like-button-view-model[@class='ytLikeButtonViewModelHost']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "clicks like button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if second action is a like ",
+                  "_copyItemIndex": "0_3_2_20",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "second_action"
+                  ],
+                  "relation": "equal",
+                  "result": "comment",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_comment"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "timeoutType": "fixedValue",
+                              "timeout": 30000,
+                              "timeoutMin": 1000,
+                              "timeoutMax": 300000,
+                              "remark": ""
+                            }
+                          },
+                          {
+                            "type": "inputContent",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//div[@id='contenteditable-root']",
+                              "serialType": "fixedValue",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "intervals": 300,
+                              "content": "",
+                              "isRandom": "0",
+                              "isClear": "0",
+                              "randomContent": "${comment_text}",
+                              "randomInputNum": {
+                                "min": 0.1,
+                                "max": 10
+                              },
+                              "remark": "leaves the comment that was randomly selected"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if second action is a comment",
+                  "_copyItemIndex": "0_3_2_21",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "second_action"
+                  ],
+                  "relation": "equal",
+                  "result": "subscribe",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_subscribe"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//button[@aria-label='Subscribe to NFL.']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "click sub button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if second action is a subscribe ",
+                  "_copyItemIndex": "0_3_2_22",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 60000,
+                  "timeoutMax": 180000,
+                  "remark": "waits 1-3 mins",
+                  "_copyItemIndex": "0_3_2_23",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "third_action"
+                  ],
+                  "relation": "equal",
+                  "result": "like",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_like"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//ytd-menu-renderer[@class='style-scope ytd-watch-metadata']//like-button-view-model[@class='ytLikeButtonViewModelHost']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "clicks like button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if third action is a like ",
+                  "_copyItemIndex": "0_3_2_24",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "third_action"
+                  ],
+                  "relation": "equal",
+                  "result": "comment",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_comment"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "timeoutType": "fixedValue",
+                              "timeout": 30000,
+                              "timeoutMin": 1000,
+                              "timeoutMax": 300000,
+                              "remark": ""
+                            }
+                          },
+                          {
+                            "type": "inputContent",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//div[@id='contenteditable-root']",
+                              "serialType": "fixedValue",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "intervals": 300,
+                              "content": "",
+                              "isRandom": "0",
+                              "isClear": "0",
+                              "randomContent": "${comment_text}",
+                              "randomInputNum": {
+                                "min": 0.1,
+                                "max": 10
+                              },
+                              "remark": "leaves the comment that was randomly selected"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if third action is a comment",
+                  "_copyItemIndex": "0_3_2_25",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "third_action"
+                  ],
+                  "relation": "equal",
+                  "result": "subscribe",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_subscribe"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//button[@aria-label='Subscribe to NFL.']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "click sub button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if third action is a subscribe ",
+                  "_copyItemIndex": "0_3_2_26",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 60000,
+                  "timeoutMax": 180000,
+                  "remark": "waits 1-3 minutes before going to next video"
+                }
+              }
+            ],
+            "remark": "if next action is search",
+            "_copyItemIndex": "0_3_2",
+            "_copyItemType": "children_children"
+          }
+        },
+        {
+          "type": "ifElse",
+          "config": {
+            "condition": [
+              "next_action"
+            ],
+            "relation": "contain",
+            "result": "related",
+            "hiddenChildren": true,
+            "children": [
+              {
+                "type": "scrollPage",
+                "config": {
+                  "rangeType": "window",
+                  "selectorRadio": "CSS",
+                  "selector": "",
+                  "serial": 1,
+                  "distance": 666,
+                  "type": "smooth",
+                  "scrollType": "position",
+                  "position": "middle",
+                  "remark": "",
+                  "randomWheelDistance": [
+                    100,
+                    560
+                  ],
+                  "randomWheelSleepTime": [
+                    200,
+                    300
+                  ]
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 3000,
+                  "timeoutMax": 10000,
+                  "remark": ""
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "selectorRadio": "XPath",
+                  "selector": "//animated-thumbnail-overlay-view-model[@class='ytAnimatedThumbnailOverlayViewModelHost']//img[@class='ytCoreImageHost ytCoreImageFillParentHeight ytCoreImageFillParentWidth ytCoreImageContentModeScaleAspectFill ytCoreImageLoaded']",
+                  "selectorType": "selector",
+                  "element": "",
+                  "serialType": "fixedValue",
+                  "serial": 1,
+                  "serialMin": 1,
+                  "serialMax": 50,
+                  "button": "left",
+                  "type": "click",
+                  "remark": "clicks a related video from the right tab"
+                }
+              },
+              {
+                "type": "waitForSelector",
+                "config": {
+                  "selectorRadio": "CSS",
+                  "selector": ".ytp-progress-bar-padding",
+                  "serial": 1,
+                  "isShow": "1",
+                  "timeout": 30000,
+                  "variable": "",
+                  "remark": "wait for video progress bar to load (till video loads)"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "selectorRadio": "XPath",
+                  "selector": "/html[1]/body[1]/ytd-app[1]/div[1]/ytd-page-manager[1]/ytd-watch-flexy[1]/div[5]/div[1]/div[1]/div[1]/div[2]/div[1]/div[2]/ytd-player[1]/div[1]/div[1]/div[18]/div[1]/div[3]/div[1]/button[1]",
+                  "selectorType": "selector",
+                  "element": "",
+                  "serialType": "fixedValue",
+                  "serial": 1,
+                  "serialMin": 1,
+                  "serialMax": 50,
+                  "button": "left",
+                  "type": "click",
+                  "remark": ""
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "(function(){\n  const actions = ['like', 'comment', 'subscribe'];\n  \n  // Shuffle array randomly\n  for (let i = actions.length - 1; i > 0; i--) {\n    const j = Math.floor(Math.random() * (i + 1));\n    [actions[i], actions[j]] = [actions[j], actions[i]];\n  }\n  \n  console.log('Action order:', actions);\n  \n  return JSON.stringify({\n    first: actions[0],\n    second: actions[1],\n    third: actions[2]\n  });\n})();",
+                  "variable": "action_order",
+                  "remark": "decides order of engagement actions"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Get first action\n(function(){\n  const order = JSON.parse(action_order);\n  return order.first;\n})();",
+                  "variable": "first_action",
+                  "remark": "decides first action"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Get second action\n(function(){\n  const order = JSON.parse(action_order);\n  return order.second;\n})();",
+                  "variable": "second_action",
+                  "remark": "decides second action"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Get third action\n(function(){\n  const order = JSON.parse(action_order);\n  return order.third;\n})();",
+                  "variable": "third_action",
+                  "remark": "decides third action"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "( function(){\n  // Determine engagement actions (40% like, 15% comment, 15% subscribe)\n  const shouldLike = Math.random() < 0.40;\n  const shouldComment = Math.random() < 0.15;\n  const shouldSubscribe = Math.random() < 0.15;\n  \n  // Random comment from array\nconst comments = [\n  \"정말 유익한 영상 감사합니다. 오늘 많은 걸 배웠어요.\",\n  \"이런 내용은 처음 알았네요. 앞으로 더 신경 써야겠어요.\",\n  \"와, 이제야 이해가 됩니다. 감사합니다 선생님.\",\n  \"부모님께 꼭 보여드려야겠어요. 바로 공유합니다.\",\n  \"60대인데 이제서야 알았네요. 미리 알았으면 좋았을 텐데요.\",\n  \"항상 새로운 걸 배우게 됩니다. 좋은 정보 감사합니다.\",\n  \"건강이 정말 제일 중요하네요. 다시 한 번 느꼈습니다.\",\n  \"그동안 잘못 알고 있었어요. 오늘부터 바로 바꿀게요.\",\n  \"설명을 너무 쉽게 해주셔서 이해가 잘 돼요.\",\n  \"선생님 말씀은 항상 믿음이 갑니다.\",\n  \"이 영상 보고 정말 깜짝 놀랐어요. 감사합니다.\",\n  \"남편이랑 같이 봤는데 정말 도움이 됐어요.\",\n  \"요즘 이런 증상이 있었는데 이유를 알겠네요.\",\n  \"정말 솔직하고 정확한 정보 감사합니다.\",\n  \"몇 달째 챙겨보고 있어요. 늘 감사드립니다.\",\n  \"이게 위험한 줄 몰랐어요. 알려주셔서 감사합니다.\",\n  \"오늘부터 식습관 바로잡을게요. 좋은 영상 감사합니다.\",\n  \"목소리가 차분해서 듣기 너무 좋아요.\",\n  \"의사 선생님보다 설명을 더 잘하세요.\",\n  \"이런 영상 덕분에 건강하게 살 수 있을 것 같아요.\",\n  \"항상 지혜로운 말씀 감사합니다. 계속 만들어주세요.\",\n  \"가족들과 함께 봤어요. 모두 도움이 많이 됐습니다.\",\n  \"조회수보다 사람들을 위해서 영상을 만드시는 게 느껴져요.\",\n  \"매일 먹던 건데 이제 그만 먹어야겠네요.\",\n  \"선생님의 진심이 느껴집니다. 감사합니다.\",\n  \"생활습관이 얼마나 중요한지 깨달았어요.\",\n  \"엄마가 이 증상이 있어서 꼭 보여드려야겠어요.\",\n  \"이 영상을 보고 건강에 대한 생각이 바뀌었어요.\",\n  \"약국에서는 절대 안 알려주는 내용이네요. 감사합니다.\",\n  \"요즘 불면증이 있었는데 정말 필요한 영상이었어요.\",\n  \"이해하기 쉽게 설명해주셔서 너무 좋아요.\",\n  \"매일 이 채널 보는 게 일상이 됐어요.\",\n  \"이렇게 정직한 의료 정보는 드물어요. 감사합니다.\",\n  \"항상 따뜻한 말투가 좋아요. 진심이 느껴져요.\",\n  \"이 영상 하나로 병원보다 더 많은 걸 배웠어요.\",\n  \"시니어들도 이해하기 쉽게 설명해주셔서 감사해요.\",\n  \"이 채널을 알게 돼서 정말 다행이에요.\",\n  \"정말 눈이 번쩍 뜨이는 정보네요. 앞으로 조심하겠습니다.\",\n  \"이 음식 바로 끊었어요. 감사합니다 선생님.\",\n  \"선생님 조언 덕분에 혈압이 많이 좋아졌어요.\",\n  \"항상 믿을 수 있는 정보 감사합니다.\",\n  \"오늘부터 꼭 실천해볼게요.\",\n  \"자연스럽게 건강을 지키는 방법 알려주셔서 감사해요.\",\n  \"작은 습관 하나가 이렇게 중요할 줄 몰랐어요.\",\n  \"어려운 내용을 쉽게 풀어주셔서 너무 좋아요.\",\n  \"친구들에게도 이 채널 추천했어요.\",\n  \"항상 시청자 건강을 먼저 생각해주셔서 감사합니다.\",\n  \"이 영상 보고 건강하게 살아야겠다는 마음이 생겼어요.\",\n  \"새로운 영상 기다리는 게 요즘 낙이에요.\",\n  \"정말 의미 있는 일 하고 계십니다. 항상 응원합니다.\"\n];\n  \n  const randomComment = comments[Math.floor(Math.random() * comments.length)];\n  \n  console.log(`Like: ${shouldLike}, Comment: ${shouldComment}, Subscribe: ${shouldSubscribe}`);\n  \n  return JSON.stringify({\n    should_like: shouldLike,\n    should_comment: shouldComment,\n    should_subscribe: shouldSubscribe,\n    comment_text: randomComment\n  });\n})();",
+                  "variable": "engagement_actions",
+                  "remark": "chooses engagement actions"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Parse should_like\n( function(){\n  const data = JSON.parse(engagement_actions);\n  return data.should_like;\n})();",
+                  "variable": "should_like",
+                  "remark": "should it like the vid or not"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Parse should_comment\n( function(){\n  const data = JSON.parse(engagement_actions);\n  return data.should_comment;\n})();",
+                  "variable": "should_comment",
+                  "remark": "should it comment or not"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Parse comment_text\n( function(){\n  const data = JSON.parse(engagement_actions);\n  return data.comment_text;\n})();",
+                  "variable": "comment_text",
+                  "remark": "what comment text to comment (if doesnt comment, this is skipped)"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "content": "// Parse should_subscribe\n( function(){\n  const data = JSON.parse(engagement_actions);\n  return data.should_subscribe;\n})();",
+                  "variable": "should_subscribe",
+                  "remark": "should it sub or not"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 60000,
+                  "timeoutMax": 150000,
+                  "remark": "waits 1-2.5 minutes, random."
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "first_action"
+                  ],
+                  "relation": "equal",
+                  "result": "like",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_like"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//ytd-menu-renderer[@class='style-scope ytd-watch-metadata']//like-button-view-model[@class='ytLikeButtonViewModelHost']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "clicks like button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if first action is a like "
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "first_action"
+                  ],
+                  "relation": "equal",
+                  "result": "comment",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_comment"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "timeoutType": "fixedValue",
+                              "timeout": 30000,
+                              "timeoutMin": 1000,
+                              "timeoutMax": 300000,
+                              "remark": ""
+                            }
+                          },
+                          {
+                            "type": "inputContent",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//div[@id='contenteditable-root']",
+                              "serialType": "fixedValue",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "intervals": 300,
+                              "content": "",
+                              "isRandom": "0",
+                              "isClear": "0",
+                              "randomContent": "${comment_text}",
+                              "randomInputNum": {
+                                "min": 0.1,
+                                "max": 10
+                              },
+                              "remark": "leaves the comment that was randomly selected"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if first action is a comment"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "first_action"
+                  ],
+                  "relation": "equal",
+                  "result": "subscribe",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_subscribe"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//button[@aria-label='Subscribe to NFL.']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "click sub button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if first action is a subscribe "
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 60000,
+                  "timeoutMax": 120000,
+                  "remark": "waits 1-2 mins"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "second_action"
+                  ],
+                  "relation": "equal",
+                  "result": "like",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_like"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//ytd-menu-renderer[@class='style-scope ytd-watch-metadata']//like-button-view-model[@class='ytLikeButtonViewModelHost']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "clicks like button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if second action is a like ",
+                  "_copyItemIndex": "0_3_2_20",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "second_action"
+                  ],
+                  "relation": "equal",
+                  "result": "comment",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_comment"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "timeoutType": "fixedValue",
+                              "timeout": 30000,
+                              "timeoutMin": 1000,
+                              "timeoutMax": 300000,
+                              "remark": ""
+                            }
+                          },
+                          {
+                            "type": "inputContent",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//div[@id='contenteditable-root']",
+                              "serialType": "fixedValue",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "intervals": 300,
+                              "content": "",
+                              "isRandom": "0",
+                              "isClear": "0",
+                              "randomContent": "${comment_text}",
+                              "randomInputNum": {
+                                "min": 0.1,
+                                "max": 10
+                              },
+                              "remark": "leaves the comment that was randomly selected"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if second action is a comment",
+                  "_copyItemIndex": "0_3_2_21",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "second_action"
+                  ],
+                  "relation": "equal",
+                  "result": "subscribe",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_subscribe"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//button[@aria-label='Subscribe to NFL.']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "click sub button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if second action is a subscribe ",
+                  "_copyItemIndex": "0_3_2_22",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 60000,
+                  "timeoutMax": 180000,
+                  "remark": "waits 1-3 mins",
+                  "_copyItemIndex": "0_3_2_23",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "third_action"
+                  ],
+                  "relation": "equal",
+                  "result": "like",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_like"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//ytd-menu-renderer[@class='style-scope ytd-watch-metadata']//like-button-view-model[@class='ytLikeButtonViewModelHost']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "clicks like button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if third action is a like ",
+                  "_copyItemIndex": "0_3_2_24",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "third_action"
+                  ],
+                  "relation": "equal",
+                  "result": "comment",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_comment"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "timeoutType": "fixedValue",
+                              "timeout": 30000,
+                              "timeoutMin": 1000,
+                              "timeoutMax": 300000,
+                              "remark": ""
+                            }
+                          },
+                          {
+                            "type": "inputContent",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//div[@id='contenteditable-root']",
+                              "serialType": "fixedValue",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "intervals": 300,
+                              "content": "",
+                              "isRandom": "0",
+                              "isClear": "0",
+                              "randomContent": "${comment_text}",
+                              "randomInputNum": {
+                                "min": 0.1,
+                                "max": 10
+                              },
+                              "remark": "leaves the comment that was randomly selected"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if third action is a comment",
+                  "_copyItemIndex": "0_3_2_25",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "condition": [
+                    "third_action"
+                  ],
+                  "relation": "equal",
+                  "result": "subscribe",
+                  "hiddenChildren": true,
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "condition": [
+                          "should_subscribe"
+                        ],
+                        "relation": "equal",
+                        "result": "true",
+                        "hiddenChildren": false,
+                        "children": [
+                          {
+                            "type": "click",
+                            "config": {
+                              "selectorRadio": "XPath",
+                              "selector": "//button[@aria-label='Subscribe to NFL.']//div[@class='yt-spec-touch-feedback-shape__fill']",
+                              "selectorType": "selector",
+                              "element": "",
+                              "serialType": "fixedValue",
+                              "serial": 1,
+                              "serialMin": 1,
+                              "serialMax": 50,
+                              "button": "left",
+                              "type": "click",
+                              "remark": "click sub button"
+                            }
+                          }
+                        ],
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "remark": "if third action is a subscribe ",
+                  "_copyItemIndex": "0_3_2_26",
+                  "_copyItemType": "children_children_children"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "timeoutType": "randomInterval",
+                  "timeout": 30000,
+                  "timeoutMin": 60000,
+                  "timeoutMax": 180000,
+                  "remark": "waits 1-3 minutes before going to next video"
+                }
+              }
+            ],
+            "remark": "if next action is a related video",
+            "_copyItemIndex": "0_3_2",
+            "_copyItemType": "children_children"
+          }
+        },
+        {
+          "type": "javaScript",
+          "config": {
+            "params": [],
+            "content": "(async function(){\n  return false; // Mark that we've now watched at least one video\n})();",
+            "variable": "is_first_video",
+            "remark": ""
+          }
+        }
+      ]
+    }
+  }
+]
